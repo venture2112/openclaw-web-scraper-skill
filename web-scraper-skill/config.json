@@ -1,0 +1,50 @@
+{
+  "name": "web-scraper",
+  "version": "1.0.0",
+  "description": "Scrape websites and bundle assets into ZIP files for download",
+  "author": "OpenClaw Skill Creator",
+  "license": "MIT",
+  "entrypoint": "scrape.js",
+  "dependencies": {
+    "system": ["curl", "wget", "zip", "python3"],
+    "python": ["beautifulsoup4", "requests"],
+    "optional": ["puppeteer", "node"]
+  },
+  "capabilities": [
+    "web_fetch",
+    "file_write",
+    "exec",
+    "network_access"
+  ],
+  "parameters": {
+    "url": {
+      "type": "string",
+      "required": true,
+      "description": "URL of the website to scrape"
+    },
+    "output_name": {
+      "type": "string",
+      "required": false,
+      "description": "Custom name for output directory and ZIP file"
+    },
+    "include_assets": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to download linked assets"
+    }
+  },
+  "output": {
+    "zip_file": {
+      "type": "file",
+      "description": "ZIP archive containing the scraped website"
+    },
+    "assets_count": {
+      "type": "number",
+      "description": "Number of assets downloaded"
+    },
+    "main_page": {
+      "type": "file",
+      "description": "Main HTML page (index.html)"
+    }
+  }
+}
